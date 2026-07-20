@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Profile Card</title>
+    </head>
+    <style>
+    body{
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #004D40, #00796B, #80CBC4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container{
+    width: 380px;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+h2{
+    color: #00695C;
+    margin-bottom: 20px;
+}
+
+input{
+    width: 90%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 2px solid #00897B;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+}
+
+input:focus{
+    border-color: #00695C;
+    box-shadow: 0 0 8px #4DB6AC;
+}
+
+button{
+    width: 95%;
+    padding: 12px;
+    background: #00897B;
+    color: white;
+    font-size: 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover{
+    background: #00695C;
+    transform: scale(1.05);
+}
+
+.card{
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 12px;
+    background: #E0F2F1;
+    border: 2px solid #00897B;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    text-align: left;
+}
+
+.card h3{
+    text-align: center;
+    color: #00695C;
+    margin-bottom: 15px;
+}
+
+.card p{
+    font-size: 18px;
+    margin: 12px 0;
+    color: #333;
+}
+
+span{
+    font-weight: bold;
+    color: #00695C;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Student Profile Card</h2>
+
+    <input type="text" id="name" placeholder="Enter Student Name"><br><br>
+
+    <input type="text" id="roll" placeholder="Enter Roll Number"><br><br>
+
+    <input type="number" id="marks" placeholder="Enter Marks"><br><br>
+
+    <button onclick="displayProfile()">Display</button>
+
+    <div class="card">
+        <h3>Student Profile</h3>
+
+        <p><b>Name :</b> <span id="sname"></span></p>
+
+        <p><b>Roll No :</b> <span id="sroll"></span></p>
+
+        <p><b>Marks :</b> <span id="smarks"></span></p>
+
+        <p><b>Grade :</b> <span id="grade"></span></p>
+    </div>
+
+</div>
+
+<script>
+    function displayProfile() {
+
+    let name = document.getElementById("name").value;
+    let roll = document.getElementById("roll").value;
+    let marksInput = document.getElementById("marks").value;
+
+  
+   if (name == "" || roll == "" || marksInput == "") {
+    alert("Please fill all the required fields!");
+    return;
+}
+
+    let marks = parseInt(marksInput);
+    let grade;
+
+  
+    if (marks < 0 || marks > 100) {
+        grade = "Invalid Marks";
+    }
+    else if (marks >= 90) {
+        grade = "A+";
+    }
+    else if (marks >= 80) {
+        grade = "A";
+    }
+    else if (marks >= 70) {
+        grade = "B";
+    }
+    else if (marks >= 60) {
+        grade = "C";
+    }
+    else if (marks >= 50) {
+        grade = "D";
+    }
+    else {
+        grade = "Fail";
+    }
+
+   
+    document.getElementById("sname").innerHTML = name;
+    document.getElementById("sroll").innerHTML = roll;
+    document.getElementById("smarks").innerHTML = marks;
+    document.getElementById("grade").innerHTML = grade;
+
+    
+    alert("Student Profile Displayed Successfully!");
+}
+</script>
+</body>
+</html>
